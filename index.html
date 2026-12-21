@@ -1,170 +1,1163 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Chamundeswari Garre | Data Engineer — Snowflake &amp; dbt Specialist</title>
-  <meta name="description" content="Data Engineer with ~3 years of experience building scalable ELT pipelines, Snowflake Dynamic Tables, Snowpipe ingestion frameworks, modular dbt models, and Cortex GenAI apps." />
-
-  <!-- Custom CG Monogram Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f172a'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='44' fill='%2338bdf8'>CG</text></svg>" />
-
-  <!-- Open Graph / LinkedIn & WhatsApp Preview Card -->
+  <meta name="description" content="Snowflake & dbt Analytical Engineer with ~3 years of experience building scalable ELT pipelines, Snowflake Dynamic Tables, Snowpipe ingestion frameworks, modular dbt models, and Cortex GenAI apps." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Chamundeswari Garre | Data Engineer — Snowflake &amp; dbt Specialist" />
-  <meta property="og:description" content="Snowflake &amp; dbt Specialist • 80% faster analytical queries • 500GB enterprise migrations • Cortex GenAI &amp; Streamlit pipelines." />
-  <meta property="og:image" content="https://githubusercontent.com" />
-
-  <!-- Tailwind CSS & Google Fonts -->
-  <script src="https://tailwindcss.com"></script>
-  <link rel="preconnect" href="https://googleapis.com" />
-  <link rel="preconnect" href="https://gstatic.com" crossorigin />
-  <link href="https://googleapis.com" rel="stylesheet" />
-
-  <!-- Mermaid JS for Live Architecture Diagram Rendering -->
-  <script type="module">
-    import mermaid from 'https://jsdelivr.net';
-    mermaid.initialize({ startOnLoad: true, theme: 'dark', securityLevel: 'loose' });
-  </script>
-
+  <meta property="og:description" content="Snowflake & dbt Analytical Engineer • 80% faster analytical queries • 500GB enterprise migrations • Cortex GenAI &amp; Streamlit pipelines." />
   <style>
+    :root {
+      --bg: #050811;
+      --surface: #0b1120;
+      --surface-alt: #11192e;
+      --border: rgba(56, 189, 248, 0.2);
+      --border-hover: rgba(56, 189, 248, 0.55);
+      --text-main: #f8fafc;
+      --text-body: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --cyan: #22d3ee;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --indigo: #818cf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: 'Inter', sans-serif;
-      background-color: #090d16;
-      color: #e2e8f0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(rgba(56, 189, 248, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.035) 1px, transparent 1px),
+        radial-gradient(ellipse 75% 45% at 50% -5%, rgba(14, 165, 233, 0.18), transparent 70%),
+        radial-gradient(circle at 90% 25%, rgba(99, 102, 241, 0.12), transparent 45%);
+      background-size: 44px 44px, 44px 44px, 100% 100%, 100% 100%;
+      color: var(--text-body);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
-    .mono {
-      font-family: 'JetBrains Mono', monospace;
+
+    a {
+      color: inherit;
+      text-decoration: none;
     }
-    .glass-card {
-      background: rgba(15, 23, 42, 0.72);
-      border: 1px solid rgba(56, 189, 248, 0.14);
-      backdrop-filter: blur(12px);
-      transition: border-color 0.2s ease, transform 0.2s ease;
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
     }
-    .glass-card:hover {
+
+    /* Sticky Executive Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(5, 8, 17, 0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.16);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.01em;
+    }
+
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(34, 211, 238, 0.12));
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.22);
+    }
+
+    .brand .highlight {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 11px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.22s ease;
+      cursor: pointer;
+    }
+
+    .btn-sm {
+      padding: 7px 14px;
+      font-size: 13px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+      color: #ffffff;
+      border: 1px solid rgba(125, 211, 252, 0.4);
+      box-shadow: 0 6px 22px rgba(14, 165, 233, 0.32);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(56, 189, 248, 0.45);
+    }
+
+    .btn-secondary {
+      background: rgba(17, 25, 46, 0.95);
+      color: var(--text-main);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .btn-secondary:hover {
+      background: #17233f;
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: rgba(11, 17, 32, 0.6);
+      color: var(--text-body);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--text-main);
+      transform: translateY(-2px);
+    }
+
+    main {
+      padding-top: 56px;
+      padding-bottom: 96px;
+      display: flex;
+      flex-direction: column;
+      gap: 88px;
+    }
+
+    /* Premium Cards */
+    .card {
+      background: linear-gradient(165deg, rgba(15, 23, 42, 0.94) 0%, rgba(9, 14, 26, 0.98) 100%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 16px 36px rgba(2, 6, 23, 0.6);
+      transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-3px);
+      box-shadow: 0 20px 44px rgba(14, 165, 233, 0.12);
+    }
+
+    /* Hero Section */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.38fr 1fr;
+      gap: 42px;
+      align-items: center;
+    }
+
+    .profile-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .photo-frame {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, #38bdf8, #22d3ee, #818cf8);
+      box-shadow: 0 0 26px rgba(56, 189, 248, 0.35);
+      flex-shrink: 0;
+    }
+
+    .profile-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      background: #0b1120;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      color: #7dd3fc;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+    }
+
+    .location-text {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    h1 {
+      font-size: 46px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+    }
+
+    h1 .subtitle {
+      display: block;
+      font-size: 25px;
+      font-weight: 700;
+      background: linear-gradient(90deg, #38bdf8 0%, #22d3ee 50%, #818cf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-top: 6px;
+    }
+
+    .hero-summary {
+      margin-top: 18px;
+      font-size: 15.5px;
+      color: var(--text-body);
+    }
+
+    .hero-summary strong {
+      color: var(--text-main);
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    /* Right Hero Card */
+    .stack-card {
+      position: relative;
+      overflow: hidden;
+      border-top: 3px solid var(--accent);
+    }
+
+    .stack-card::before {
+      content: "";
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: 140px;
+      height: 140px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.18), transparent 70%);
+      pointer-events: none;
+    }
+
+    .stack-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    }
+
+    .stack-header .label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .mono-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.15);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.32);
+    }
+
+    .stack-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .stack-item h4 {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--cyan);
+      margin-bottom: 3px;
+    }
+
+    .stack-item p {
+      font-size: 14px;
+      color: var(--text-main);
+    }
+
+    /* Section Headings */
+    .section-head {
+      margin-bottom: 28px;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--cyan);
+      margin-bottom: 4px;
+    }
+
+    h2 {
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.015em;
+    }
+
+    .section-desc {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Metrics */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .m-sky { border-top: 3px solid var(--accent); }
+    .m-emerald { border-top: 3px solid var(--emerald); }
+    .m-indigo { border-top: 3px solid var(--indigo); }
+    .m-amber { border-top: 3px solid var(--amber); }
+
+    .metric-val {
+      font-size: 36px;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .metric-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-top: 10px;
+    }
+
+    .metric-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    /* Experience */
+    .exp-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .exp-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    }
+
+    .exp-role {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .exp-company {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    .date-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.1);
+      color: #bae6fd;
+      border: 1px solid rgba(56, 189, 248, 0.28);
+    }
+
+    .exp-two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    .sub-project-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
+    }
+
+    ul.clean-list {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14px;
+    }
+
+    ul.clean-list strong {
+      color: var(--text-main);
+    }
+
+    /* Projects */
+    .projects-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .project-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .project-type {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .project-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+
+    .project-summary {
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    .arch-box {
+      background: #04070f;
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+      overflow-x: auto;
+    }
+
+    .arch-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .arch-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+    }
+
+    .tech-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.1);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.22);
+    }
+
+    .tech-pill.green {
+      background: rgba(52, 211, 153, 0.1);
+      color: #6ee7b7;
+      border-color: rgba(52, 211, 153, 0.24);
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .skill-card h3 {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--cyan);
+      margin-bottom: 8px;
+    }
+
+    .skill-card p {
+      font-size: 14px;
+    }
+
+    .span-2 {
+      grid-column: span 2;
+    }
+
+    /* Credentials */
+    .cred-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 24px;
+    }
+
+    .cert-subgrid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .cert-card {
+      padding: 18px;
+    }
+
+    .cert-issuer {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .cert-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.35;
+    }
+
+    /* Contact */
+    .contact-box {
+      text-align: center;
+      padding: 48px 28px;
       border-color: rgba(56, 189, 248, 0.38);
+      background: radial-gradient(circle at top, rgba(56, 189, 248, 0.14), rgba(11, 17, 32, 0.98) 72%);
+    }
+
+    .contact-box p.lead {
+      max-width: 620px;
+      margin: 10px auto 26px;
+      font-size: 15px;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    footer {
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+      padding: 28px 0;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .projects-grid,
+      .exp-two-col,
+      .cred-grid {
+        grid-template-columns: 1fr;
+      }
+      .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .skills-grid,
+      .cert-subgrid {
+        grid-template-columns: 1fr;
+      }
+      .span-2 {
+        grid-column: span 1;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .metrics-grid {
+        grid-template-columns: 1fr;
+      }
+      h1 {
+        font-size: 34px;
+      }
+      h1 .subtitle {
+        font-size: 20px;
+      }
     }
   </style>
 </head>
-<body class="antialiased selection:bg-sky-500/30 selection:text-sky-200">
+<body>
 
-  <!-- Sticky Navigation -->
-  <header class="sticky top-0 z-50 border-b border-slate-800/80 bg-[#090d16]/85 backdrop-blur-md">
-    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-2.5 font-bold text-slate-100 tracking-tight">
-        <span class="w-8 h-8 rounded-lg bg-sky-500/15 border border-sky-400/30 text-sky-400 flex items-center justify-center text-sm font-extrabold">CG</span>
-        <span class="text-sm sm:text-base">chamundeswari<span class="text-sky-400">.data</span></span>
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-badge">CG</span>
+        <span>chamundeswari<span class="highlight">.data</span></span>
       </a>
-      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-400">
-        <a href="#impact" class="hover:text-sky-400 transition">Impact</a>
-        <a href="#experience" class="hover:text-sky-400 transition">Experience</a>
-        <a href="#projects" class="hover:text-sky-400 transition">Projects</a>
-        <a href="#skills" class="hover:text-sky-400 transition">Skills</a>
-        <a href="#credentials" class="hover:text-sky-400 transition">Credentials</a>
+      <nav class="nav-links">
+        <a href="#impact">Impact</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#credentials">Credentials</a>
       </nav>
-      <div class="flex items-center gap-3">
-        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="text-xs sm:text-sm font-medium text-slate-300 hover:text-white px-3 py-1.5 rounded-lg border border-slate-700 hover:border-slate-500 transition">
-          GitHub
-        </a>
-        <a href="#contact" class="text-xs sm:text-sm font-semibold bg-sky-500 hover:bg-sky-400 text-slate-950 px-3.5 py-1.5 rounded-lg transition">
-          Contact
-        </a>
+      <div class="nav-actions">
+        <a href="https://github.com/Chamundeswari-G" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">GitHub</a>
+        <a href="#contact" class="btn btn-primary btn-sm">Contact</a>
       </div>
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto px-6 pt-12 pb-24 space-y-24">
+  <main class="container">
 
     <!-- Hero Section -->
-    <section class="grid lg:grid-cols-12 gap-10 items-center">
-      <div class="lg:col-span-7 space-y-6">
-
-        <!-- Profile Headshot & Availability Badge -->
-        <div class="flex items-center gap-4">
-          <img
-            src="./profile.jpg"
-            alt="Chamundeswari Garre - Data Engineer"
-            onerror="this.style.display='none'"
-            class="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover border-2 border-sky-400/60 shadow-lg shadow-sky-500/15 shrink-0"
-          />
-          <div class="space-y-1.5">
-            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/25 text-sky-300 text-xs font-medium">
-              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              Snowflake &amp; dbt Specialist
+    <section class="hero-grid">
+      <div>
+        <div class="profile-row">
+          <!-- Photo slot: appears automatically when profile.jpg is in the same folder -->
+          <div id="photo-wrapper" class="photo-frame">
+            <img
+              src="./profile.jpg"
+              alt="Chamundeswari Garre - Data Engineer"
+              onerror="document.getElementById('photo-wrapper').style.display='none'"
+              class="profile-img"
+            />
+          </div>
+          <div>
+            <span class="status-pill">
+              <span class="status-dot"></span>
+              Snowflake &amp; dbt Analytical Engineer
             </span>
-            <p class="text-slate-400 text-xs pl-1">Vijayawada, India • Open to Relocation / Remote</p>
+            <p class="location-text">Vijayawada, India • Open to Relocation / Remote</p>
           </div>
         </div>
 
-        <h1 class="text-4xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight">
+        <h1>
           Chamundeswari Garre
-          <span class="block text-2xl sm:text-3xl font-bold text-sky-400 mt-1">Data Engineer</span>
+          <span class="subtitle">Data Engineer • Snowflake &amp; dbt Analytical Engineer</span>
         </h1>
 
-        <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
-          Data Engineer with <strong class="text-white">~3 years of experience</strong> building scalable ELT pipelines, Snowflake SQL transformations, Dynamic Tables, Snowpipe ingestion frameworks, and modular dbt models. Focused on near real-time telemetry, large-scale migrations, warehouse FinOps optimization, and Cortex GenAI data applications.
+        <p class="hero-summary">
+          Data Engineer with <strong>~3 years of experience</strong> building scalable ELT pipelines, Snowflake SQL transformations, Dynamic Tables, Snowpipe ingestion frameworks, and modular dbt models. Focused on near real-time telemetry, large-scale migrations, warehouse FinOps optimization, and Cortex GenAI data applications.
         </p>
 
-        <!-- Action Buttons -->
-        <div class="flex flex-wrap items-center gap-3.5 pt-2">
-          <a href="#projects" class="px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-sm transition shadow-lg shadow-sky-500/20">
-            Explore Projects ↓
-          </a>
-          <a href="./Chamundeswari_Garre_Resume.pdf" download="Chamundeswari_Garre_Resume.pdf" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 font-semibold text-sm transition">
-            Download Resume (PDF)
-          </a>
-          <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl border border-slate-700 hover:border-sky-400/50 text-slate-300 hover:text-white text-sm font-medium transition">
-            GitHub Repositories ↗
-          </a>
+        <div class="hero-buttons">
+          <a href="#projects" class="btn btn-primary">Explore Data Products ↓</a>
+          <a href="./Chamundeswari_Garre_Resume.pdf" download="Chamundeswari_Garre_Resume.pdf" class="btn btn-secondary">Download Resume (PDF)</a>
+          <a href="https://github.com/Chamundeswari-G" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub Repositories ↗</a>
         </div>
       </div>
 
-      <!-- Core Stack Summary Card -->
-      <div class="lg:col-span-5 glass-card rounded-2xl p-6 space-y-5">
-        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-          <span class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Core Stack Focus</span>
-          <span class="mono text-xs px-2.5 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30">ELT + GenAI</span>
+      <div class="card stack-card">
+        <div class="stack-header">
+          <span class="label">Core Stack Focus</span>
+          <span class="mono-tag">ELT + GenAI</span>
         </div>
-
-        <div class="space-y-4 text-sm">
-          <div>
-            <p class="text-xs font-semibold uppercase tracking-wider text-sky-400 mb-1">Ingestion &amp; Streaming</p>
-            <p class="text-slate-200">Snowpipe, Streams &amp; Tasks, Azure Data Factory (ADF), Fivetran, REST APIs</p>
+        <div class="stack-list">
+          <div class="stack-item">
+            <h4>Multi-Source Ingestion</h4>
+            <p>Snowpipe, Streams &amp; Tasks, Azure Data Factory (ADF), Fivetran, REST APIs</p>
           </div>
-          <div>
-            <p class="text-xs font-semibold uppercase tracking-wider text-sky-400 mb-1">Modeling &amp; Transformation</p>
-            <p class="text-slate-200">dbt (Models, Tests, Snapshots), Dynamic Tables, Star Schema, Medallion</p>
+          <div class="stack-item">
+            <h4>Analytics Engineering &amp; Modeling</h4>
+            <p>dbt (Models, Tests, Snapshots), Dynamic Tables, Star Schema, Medallion</p>
           </div>
-          <div>
-            <p class="text-xs font-semibold uppercase tracking-wider text-sky-400 mb-1">GenAI &amp; Interactive Apps</p>
-            <p class="text-slate-200">Snowpark Python, Snowflake Cortex AI, Streamlit in Snowflake</p>
+          <div class="stack-item">
+            <h4>GenAI &amp; Interactive Data Products</h4>
+            <p>Snowpark Python, Snowflake Cortex AI, Streamlit in Snowflake</p>
           </div>
-          <div>
-            <p class="text-xs font-semibold uppercase tracking-wider text-sky-400 mb-1">FinOps &amp; Governance</p>
-            <p class="text-slate-200">Warehouse Sizing, Clustering Keys, Search Optimization, ACCOUNT_USAGE</p>
+          <div class="stack-item">
+            <h4>FinOps &amp; Governance</h4>
+            <p>Warehouse Sizing, Clustering Keys, Search Optimization, ACCOUNT_USAGE</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Impact Metrics -->
-    <section id="impact" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-      <div class="glass-card rounded-2xl p-6">
-        <p class="text-3xl font-extrabold text-sky-400">80%</p>
-        <p class="text-white font-semibold mt-1">Faster Analytical Queries</p>
-        <p class="text-slate-400 text-xs mt-2 leading-relaxed">Cut heavy query runtime from 40 mins to 8 mins while downsizing warehouse from M to XS.</p>
+    <section id="impact" class="metrics-grid">
+      <div class="card m-sky">
+        <div class="metric-val" style="color: var(--accent);">80%</div>
+        <div class="metric-title">Faster Analytical Queries</div>
+        <p class="metric-desc">Cut heavy query runtime from 40 mins to 8 mins while downsizing warehouse from M to XS.</p>
       </div>
-      <div class="glass-card rounded-2xl p-6">
-        <p class="text-3xl font-extrabold text-emerald-400">40%</p>
-        <p class="text-white font-semibold mt-1">Lookup Runtime Reduction</p>
-        <p class="text-slate-400 text-xs mt-2 leading-relaxed">Applied Snowflake clustering keys &amp; Search Optimization Service on high-volume tables.</p>
+      <div class="card m-emerald">
+        <div class="metric-val" style="color: var(--emerald);">40%</div>
+        <div class="metric-title">Lookup Runtime Reduction</div>
+        <p class="metric-desc">Applied Snowflake clustering keys &amp; Search Optimization Service on high-volume tables.</p>
       </div>
-      <div class="glass-card rounded-2xl p-6">
-        <p class="text-3xl font-extrabold text-indigo-400">500GB</p>
-        <p class="text-white font-semibold mt-1">Legacy Data Migrated</p>
-        <p class="text-slate-400 text-xs mt-2 leading-relaxed">End-to-end SQL Server to Snowflake insurance policy &amp; claims migration via ADF &amp; Key Vault.</p>
+      <div class="card m-indigo">
+        <div class="metric-val" style="color: var(--indigo);">500GB</div>
+        <div class="metric-title">Legacy Data Migrated</div>
+        <p class="metric-desc">End-to-end SQL Server to Snowflake insurance policy &amp; claims migration via ADF &amp; Key Vault.</p>
       </div>
-      <div class="glass-card rounded-2xl p-6">
-        <p class="text-3xl font-extrabold text-amber-400">~3 Yrs</p>
-        <p class="text-white font-semibold mt-1">Enterprise Delivery</p>
+      <div class="card m-amber">
+        <div class="metric-val" style="color: var(--amber);">~3 Yrs</div>
+        <div class="metric-title">Enterprise Delivery</div>
+        <p class="metric-desc">Production Snowflake, dbt, and cloud pipeline delivery across Movate &amp; Infosys in Hyderabad.</p>
+      </div>
+    </section>
+
+    <!-- Professional Experience -->
+    <section id="experience">
+      <div class="section-head">
+        <p class="eyebrow">Career Track Record</p>
+        <h2>Professional Experience</h2>
+        <p class="section-desc">Building reliable pipelines, geospatial &amp; airline data workflows, and cost-efficient Snowflake architectures.</p>
+      </div>
+
+      <div class="exp-stack">
+        <div class="card">
+          <div class="exp-header">
+            <div>
+              <h3 class="exp-role">Data Engineer (GIS &amp; Snowflake)</h3>
+              <p class="exp-company">Movate • Hyderabad, India</p>
+            </div>
+            <span class="date-badge">May 2025 – Jun 2026</span>
+          </div>
+          <ul class="clean-list">
+            <li>Architected a near real-time data ingestion framework using <strong>Snowpipe</strong> and <strong>Snowflake Dynamic Tables</strong> with configurable target lag to automate continuous transformations from Azure Blob Storage into Snowflake.</li>
+            <li>Developed and maintained modular <strong>dbt models</strong> alongside Snowflake SQL transformations to standardize curated datasets, enforce automated data quality tests, and maintain pipeline documentation.</li>
+            <li>Managed, transformed, and validated large-scale geospatial datasets using <strong>FusionX Migration</strong> and <strong>MDP</strong> tools, resolving data refresh bottlenecks and pipeline latency issues.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="exp-header">
+            <div>
+              <h3 class="exp-role">Data Engineer</h3>
+              <p class="exp-company">Infosys • Hyderabad, India</p>
+            </div>
+            <span class="date-badge">Dec 2021 – Oct 2023</span>
+          </div>
+          <div class="exp-two-col">
+            <div>
+              <h4 class="sub-project-title" style="color: var(--emerald);">Airline Data Pipeline &amp; Performance</h4>
+              <ul class="clean-list">
+                <li>Built continuous real-time flight ingestion (scheduling, check-in, and weather JSON feeds) from Azure Blob Storage into Snowflake raw layers via <strong>Snowpipe, Streams, and Tasks</strong>.</li>
+                <li>Developed and tested dbt models across staging, star schema, and data mart layers, including <strong>dbt snapshots for Type 2 SCD</strong>.</li>
+                <li>Implemented clustering keys and Search Optimization Service for a <strong>40% query runtime reduction</strong>, and refactored heavy queries to cut runtime by <strong>80% (40 mins to 8 mins)</strong> while downsizing from Medium (M) to Extra-Small (XS).</li>
+                <li>Supported Fivetran replication and monitored ADF batch pipelines to resolve sync and connection issues.</li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="sub-project-title" style="color: var(--indigo);">Insurance Data Migration (500GB)</h4>
+              <ul class="clean-list">
+                <li>Executed end-to-end migration of <strong>500GB of legacy insurance policy and claims data</strong> from SQL Server to Snowflake.</li>
+                <li>Leveraged <strong>Azure Data Factory (ADF)</strong> and <strong>Azure Key Vault</strong> for secure credential management and reliable batch transfer.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Technical Projects -->
+    <section id="projects">
+      <div class="projects-top">
+        <div>
+          <p class="eyebrow">Hands-On Engineering</p>
+          <h2>Key Technical Projects</h2>
+        </div>
+        <a href="https://github.com/Chamundeswari-G" target="_blank" rel="noopener noreferrer" style="color: var(--accent); font-weight: 600; font-size: 14px;">
+          View all repositories on GitHub →
+        </a>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Project 1 -->
+        <article class="card project-card">
+          <div>
+            <div class="project-meta">
+              <span class="project-type" style="color: var(--accent);">Independent Project • GenAI + Medallion</span>
+              <a href="https://github.com/Chamundeswari-G/weather-ai-project" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="border-color: rgba(56,189,248,0.4); color: #7dd3fc;">
+                GitHub Repo ↗
+              </a>
+            </div>
+            <h3 class="project-title">India Weather Intelligence &amp; Cortex GenAI Pipeline</h3>
+            <p class="project-summary">
+              Serverless end-to-end Snowflake pipeline ingesting live weather telemetry across 10 Indian cities into a raw JSON layer using Snowpark Python, External Access Integrations, and hourly Tasks.
+            </p>
+
+            <div class="arch-box">
+              <div class="arch-label">
+                <span>Architecture Flowchart (LR)</span>
+                <a href="https://github.com/Chamundeswari-G/weather-ai-project#architecture" target="_blank" rel="noopener noreferrer" style="color: var(--accent);">Repo ↗</a>
+              </div>
+              <svg class="arch-svg" viewBox="0 0 880 230" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <marker id="arrSolid" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                    <path d="M0,0 L6,3 L0,6 Z" fill="#38bdf8"/>
+                  </marker>
+                  <marker id="arrDotted" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                    <path d="M0,0 L6,3 L0,6 Z" fill="#94a3b8"/>
+                  </marker>
+                  <marker id="arrGreen" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                    <path d="M0,0 L6,3 L0,6 Z" fill="#34d399"/>
+                  </marker>
+                  <marker id="arrGold" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                    <path d="M0,0 L6,3 L0,6 Z" fill="#fbbf24"/>
+                  </marker>
+                </defs>
+
+                <rect x="8" y="36" width="124" height="40" rx="6" fill="#131c31" stroke="#38bdf8" stroke-width="1.2"/>
+                <text x="70" y="60" fill="#f8fafc" font-size="9.5" font-family="monospace" text-anchor="middle" font-weight="bold">OpenWeatherMap API</text>
+
+                <rect x="20" y="136" width="100" height="36" rx="3" fill="#0f172a" stroke="#94a3b8" stroke-width="1.2"/>
+                <line x1="25" y1="136" x2="25" y2="172" stroke="#94a3b8" stroke-width="1"/>
+                <line x1="115" y1="136" x2="115" y2="172" stroke="#94a3b8" stroke-width="1"/>
+                <text x="70" y="157" fill="#cbd5e1" font-size="9" font-family="monospace" text-anchor="middle">Hourly Task</text>
+
+                <line x1="70" y1="136" x2="70" y2="80" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3" marker-end="url(#arrDotted)"/>
+
+                <line x1="132" y1="56" x2="246" y2="56" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrSolid)"/>
+                <text x="189" y="45" fill="#7dd3fc" font-size="8" font-family="monospace" text-anchor="middle">Python proc +</text>
+                <text x="189" y="68" fill="#7dd3fc" font-size="8" font-family="monospace" text-anchor="middle">External Access</text>
+
+                <path d="M 250 38 A 62 7 0 0 1 374 38 L 374 78 A 62 7 0 0 1 250 78 Z" fill="#131c31" stroke="#38bdf8" stroke-width="1.2"/>
+                <ellipse cx="312" cy="38" rx="62" ry="7" fill="#18243f" stroke="#38bdf8" stroke-width="1.2"/>
+                <text x="312" y="56" fill="#7dd3fc" font-size="8.5" font-family="monospace" text-anchor="middle" font-weight="bold">RAW.WEATHER</text>
+                <text x="312" y="69" fill="#f8fafc" font-size="8.5" font-family="monospace" text-anchor="middle">INDIA_WEATHER_RAW</text>
+
+                <rect x="404" y="12" width="166" height="134" rx="8" fill="rgba(52, 211, 153, 0.05)" stroke="#34d399" stroke-width="1.1"/>
+                <text x="487" y="26" fill="#6ee7b7" font-size="8" font-family="monospace" text-anchor="middle" font-weight="bold">ANALYTICS.STG_WEATHER</text>
+
+                <rect x="424" y="38" width="126" height="32" rx="5" fill="#131c31" stroke="#34d399" stroke-width="1.1"/>
+                <text x="487" y="57" fill="#f8fafc" font-size="9" font-family="monospace" text-anchor="middle">DIM_LOCATION</text>
+
+                <rect x="414" y="96" width="146" height="34" rx="5" fill="#131c31" stroke="#34d399" stroke-width="1.1"/>
+                <text x="487" y="116" fill="#f8fafc" font-size="8.5" font-family="monospace" text-anchor="middle">FCT_WEATHER_OBSERVATION</text>
+
+                <line x1="374" y1="54" x2="420" y2="54" stroke="#34d399" stroke-width="1.3" marker-end="url(#arrGreen)"/>
+                <path d="M 374 68 L 392 68 L 392 113 L 410 113" fill="none" stroke="#34d399" stroke-width="1.3" marker-end="url(#arrGreen)"/>
+
+                <rect x="596" y="12" width="276" height="156" rx="8" fill="rgba(129, 140, 248, 0.06)" stroke="#818cf8" stroke-width="1.1"/>
+                <text x="734" y="26" fill="#c7d2fe" font-size="8" font-family="monospace" text-anchor="middle" font-weight="bold">ANALYTICS.WEATHER</text>
+
+                <rect x="604" y="36" width="136" height="36" rx="5" fill="#131c31" stroke="#818cf8" stroke-width="1.1"/>
+                <text x="672" y="51" fill="#f8fafc" font-size="8" font-family="monospace" text-anchor="middle">WEATHER_CONDITIONS</text>
+                <text x="672" y="63" fill="#f8fafc" font-size="8" font-family="monospace" text-anchor="middle">_ENRICHED</text>
+
+                <rect x="604" y="112" width="136" height="36" rx="5" fill="#131c31" stroke="#818cf8" stroke-width="1.1"/>
+                <text x="672" y="127" fill="#f8fafc" font-size="8" font-family="monospace" text-anchor="middle">LOCATION_DAILY</text>
+                <text x="672" y="139" fill="#f8fafc" font-size="8" font-family="monospace" text-anchor="middle">_SUMMARY</text>
+
+                <rect x="756" y="36" width="108" height="36" rx="5" fill="#131c31" stroke="#818cf8" stroke-width="1.1"/>
+                <text x="810" y="51" fill="#f8fafc" font-size="8" font-family="monospace" text-anchor="middle">AI_WEATHER</text>
+                <text x="810" y="63" fill="#f8fafc" font-size="8" font-family="monospace" text-anchor="middle">_CONTEXT</text>
+
+                <rect x="752" y="110" width="114" height="44" rx="5" fill="#131c31" stroke="#c084fc" stroke-width="1.2"/>
+                <text x="809" y="124" fill="#f3e8ff" font-size="8" font-family="monospace" text-anchor="middle" font-weight="bold">AI_WEATHER</text>
+                <text x="809" y="135" fill="#f3e8ff" font-size="8" font-family="monospace" text-anchor="middle" font-weight="bold">_SUGGESTIONS</text>
+                <text x="809" y="147" fill="#d8b4fe" font-size="7.5" font-family="monospace" text-anchor="middle">view, AI_COMPLETE</text>
+
+                <line x1="550" y1="48" x2="600" y2="48" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrSolid)"/>
+                <path d="M 560 113 L 582 113 L 582 60 L 600 60" fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrSolid)"/>
+
+                <line x1="672" y1="72" x2="672" y2="108" stroke="#38bdf8" stroke-width="1.2" marker-end="url(#arrSolid)"/>
+                <line x1="740" y1="48" x2="752" y2="48" stroke="#38bdf8" stroke-width="1.2" marker-end="url(#arrSolid)"/>
+                <path d="M 740 130 L 746 130 L 746 60 L 752 60" fill="none" stroke="#38bdf8" stroke-width="1.2" marker-end="url(#arrSolid)"/>
+                <line x1="810" y1="72" x2="810" y2="106" stroke="#c084fc" stroke-width="1.3" marker-end="url(#arrSolid)"/>
+
+                <path d="M 734 168 L 734 202 L 700 202" fill="none" stroke="#fbbf24" stroke-width="1.4" marker-end="url(#arrGold)"/>
+                <rect x="572" y="185" width="124" height="34" rx="6" fill="#0f172a" stroke="#fbbf24" stroke-width="1.3"/>
+                <text x="634" y="206" fill="#fef3c7" font-size="9.5" font-family="monospace" text-anchor="middle" font-weight="bold">Streamlit app</text>
+              </svg>
+            </div>
+
+            <ul class="clean-list">
+              <li>Medallion architecture (Bronze, Silver, Gold) via chained <strong>Dynamic Tables (1-hour lag)</strong> for deduplication, risk scoring, and daily aggregations.</li>
+              <li>Integrated <strong>Snowflake Cortex AI (AI_COMPLETE)</strong> via an on-demand SQL View to generate practical recommendations while controlling LLM compute spend.</li>
+              <li>Deployed an interactive <strong>Streamlit in Snowflake</strong> user interface with live hazard maps and AI advisor chat.</li>
+            </ul>
+          </div>
+
+          <div class="tag-row">
+            <span class="tech-pill">Snowpark Python</span>
+            <span class="tech-pill">Dynamic Tables</span>
+            <span class="tech-pill">Cortex AI</span>
+            <span class="tech-pill">Streamlit</span>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="card project-card">
+          <div>
+            <div class="project-meta">
+              <span class="project-type" style="color: var(--emerald);">Independent Project • Security &amp; Governance</span>
+              <a href="https://github.com/Chamundeswari-G/Snowflake/tree/main/Snowflake-Authentication-Security-Center" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="border-color: rgba(52,211,153,0.4); color: #6ee7b7;">
+                GitHub Repo ↗
+              </a>
+            </div>
+            <h3 class="project-title">Snowflake Authentication Security Center</h3>
+            <p class="project-summary">
+              Interactive security observability application built with Streamlit in Snowflake and <code style="color: var(--emerald);">ACCOUNT_USAGE</code> views to track legacy service-account migration and MFA posture ahead of Snowflake Phase 3 enforcement.
+            </p>
+
+            <div class="arch-box">
+              <div class="arch-label">
+                <span>Observability Architecture (ACCOUNT_USAGE → Streamlit)</span>
+                <a href="https://github.com/Chamundeswari-G/Snowflake/blob/main/Snowflake-Authentication-Security-Center/ARCHITECTURE.md" target="_blank" rel="noopener noreferrer" style="color: var(--emerald);">ARCHITECTURE.md ↗</a>
+              </div>
+              <svg class="arch-svg" viewBox="0 0 540 160" xmlns="http://www.w3.org/2000/svg">
+                <rect x="4" y="18" width="136" height="122" rx="7" fill="#131c31" stroke="#34d399" stroke-width="1.2"/>
+                <text x="72" y="38" fill="#6ee7b7" font-size="9.5" font-family="monospace" text-anchor="middle" font-weight="bold">ACCOUNT_USAGE</text>
+                <text x="72" y="59" fill="#e2e8f0" font-size="8.5" font-family="monospace" text-anchor="middle">• USERS</text>
+                <text x="72" y="78" fill="#e2e8f0" font-size="8.5" font-family="monospace" text-anchor="middle">• LOGIN_HISTORY</text>
+                <text x="72" y="97" fill="#e2e8f0" font-size="8.5" font-family="monospace" text-anchor="middle">• SESSIONS</text>
+                <text x="72" y="116" fill="#e2e8f0" font-size="8.5" font-family="monospace" text-anchor="middle">• QUERY_HISTORY</text>
+
+                <line x1="140" y1="79" x2="174" y2="79" stroke="#34d399" stroke-width="1.5"/>
+                <polygon points="174,75 181,79 174,83" fill="#34d399"/>
+
+                <rect x="182" y="52" width="134" height="54" rx="7" fill="#131c31" stroke="#38bdf8" stroke-width="1.2"/>
+                <text x="249" y="75" fill="#f8fafc" font-size="10" font-family="monospace" text-anchor="middle" font-weight="bold">Snowpark Session</text>
+                <text x="249" y="91" fill="#7dd3fc" font-size="8.5" font-family="monospace" text-anchor="middle">get_active_session()</text>
+
+                <line x1="316" y1="79" x2="350" y2="79" stroke="#38bdf8" stroke-width="1.5"/>
+                <polygon points="350,75 357,79 350,83" fill="#38bdf8"/>
+
+                <rect x="358" y="18" width="178" height="122" rx="7" fill="#0f172a" stroke="#fbbf24" stroke-width="1.2"/>
+                <text x="447" y="38" fill="#fef3c7" font-size="9.5" font-family="monospace" text-anchor="middle" font-weight="bold">Streamlit Security UI</text>
+                <text x="447" y="59" fill="#cbd5e1" font-size="8.5" font-family="monospace" text-anchor="middle">1. Legacy Service Risk</text>
+                <text x="447" y="78" fill="#cbd5e1" font-size="8.5" font-family="monospace" text-anchor="middle">2. Human MFA Posture</text>
+                <text x="447" y="97" fill="#cbd5e1" font-size="8.5" font-family="monospace" text-anchor="middle">3. Password Query Logs</text>
+                <text x="447" y="116" fill="#cbd5e1" font-size="8.5" font-family="monospace" text-anchor="middle">4. CSV / Excel Export</text>
+              </svg>
+            </div>
+
+            <ul class="clean-list">
+              <li>Correlates <strong>USERS</strong>, <strong>LOGIN_HISTORY</strong>, <strong>SESSIONS</strong>, and <strong>QUERY_HISTORY</strong> views via an active Snowpark session.</li>
+              <li>Classifies legacy service accounts (<code style="color: var(--text-main);">LEGACY_SERVICE</code>) by password vs. Key-Pair/OAuth/WIF adoption risk.</li>
+              <li>Audits human-user MFA posture, client applications, and password-authenticated query logs with CSV/Excel export.</li>
+            </ul>
+          </div>
+
+          <div class="tag-row">
+            <span class="tech-pill green">Snowflake</span>
+            <span class="tech-pill green">ACCOUNT_USAGE</span>
+            <span class="tech-pill green">Streamlit</span>
+            <span class="tech-pill green">Security Auditing</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Technical Skills -->
+    <section id="skills">
+      <div class="section-head">
+        <p class="eyebrow">Toolkit</p>
+        <h2>Technical Skills</h2>
+      </div>
+
+      <div class="skills-grid">
+        <div class="card skill-card">
+          <h3>Data Warehouse &amp; Programming</h3>
+          <p>Snowflake, SQL, Python, Snowpark, Dynamic Tables, Stored Procedures, Snowflake Scripting, Virtual Warehouses, Clustering Keys, Search Optimization Service</p>
+        </div>
+        <div class="card skill-card">
+          <h3>Data Integration &amp; Orchestration</h3>
+          <p>Azure Data Factory (ADF), Snowpipe, Snowflake Streams &amp; Tasks, Fivetran, REST APIs, External Access Integration</p>
+        </div>
+        <div class="card skill-card">
+          <h3>Transformation &amp; Modeling</h3>
+          <p>dbt (Models, Tests, Snapshots, Documentation), ELT, Incremental Processing, JSON Flattening, Deduplication, Medallion Architecture, Star Schema, Data Marts</p>
+        </div>
+        <div class="card skill-card">
+          <h3>Snowflake AI &amp; Apps</h3>
+          <p>Cortex AI (AI_COMPLETE, AI_TRANSLATE), Streamlit in Snowflake, Generative AI Pipelines</p>
+        </div>
+        <div class="card skill-card span-2">
+          <h3>Cloud, DevOps &amp; Security</h3>
+          <p>Azure Blob Storage, Azure Key Vault, Amazon S3, Git/GitHub, RBAC, Dynamic Data Masking, Secure Data Sharing, Key-Pair &amp; OAuth Authentication</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Certifications -->
+    <section id="credentials" class="cred-grid">
+      <div>
+        <div class="section-head" style="margin-bottom: 16px;">
+          <p class="eyebrow">Academic Foundation</p>
+          <h2 style="font-size: 24px;">Education</h2>
+        </div>
+        <div class="card">
+          <span style="font-family: monospace; font-size: 12px; font-weight: 700; color: var(--emerald);">2021 • CGPA: 9.1 / 10</span>
+          <h3 style="font-size: 18px; color: var(--text-main); margin-top: 6px;">Bachelor of Science in Statistics</h3>
+          <p style="font-size: 14px; color: var(--text-muted); margin-top: 4px;">K B N College of Science &amp; Technology</p>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-head" style="margin-bottom: 16px;">
+          <p class="eyebrow">Verified Credentials</p>
+          <h2 style="font-size: 24px;">Certifications</h2>
+        </div>
+        <div class="cert-subgrid">
+          <div class="card cert-card">
+            <span class="cert-issuer" style="color: var(--accent);">Snowflake</span>
+            <div class="cert-name">SnowPro Associate – Platform Certification</div>
+          </div>
+          <div class="card cert-card">
+            <span class="cert-issuer" style="color: var(--amber);">Oracle</span>
+            <div class="cert-name">Agentic AI Certified Foundations Associate</div>
+          </div>
+          <div class="card cert-card">
+            <span class="cert-issuer" style="color: var(--emerald);">HackerRank</span>
+            <div class="cert-name">SQL Basic Certification</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="card contact-box">
+      <p class="eyebrow">Get In Touch</p>
+      <h2>Open to Data Engineering Opportunities</h2>
+      <p class="lead">
+        Based in Vijayawada, Andhra Pradesh, India. Reach out for full-time roles or collaborations in Snowflake, dbt, ELT architecture, and cloud data engineering.
+      </p>
+      <div class="contact-actions">
+        <a href="mailto:chamugarre99@gmail.com" class="btn btn-primary">chamugarre99@gmail.com</a>
+        <a href="tel:+919381956682" class="btn btn-secondary">+91 9381956682</a>
+        <a href="https://github.com/Chamundeswari-G" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub ↗</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 Chamundeswari Garre • Data Engineer Portfolio
+    </div>
+  </footer>
+
+</body>
+</html>
